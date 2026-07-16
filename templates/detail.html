@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>user info</h2>
+
+    {% if object.profile_image %}
+        <img src="{{ object.profile_image.url }}" alt="{{ object.username }} rasmi" style="width: 150px;">
+    {% endif %}
+
+    <p>Fpoydalanuvchi nomi (Username): {{ object.username }}</p>
+    <p>Email: {{ object.email }}</p>
+    <p>Ism: {{ object.first_name }}</p>
+    <p>Familiya: {{ object.last_name }}</p>
+    <p>Telefon raqami: {{ object.phone_number }}</p>
+    <p>Tug'ilgan sana: {{ object.birth_date }}</p>
+
+    <a href="{% url 'update' object.pk %}"><p>Update</p></a>
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">logout</button>
+    </form>
+</body>
+</html>
